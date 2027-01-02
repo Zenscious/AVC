@@ -129,7 +129,6 @@ if not chunk then
     return error("Avatar Saver loader failed: " .. tostring(err))
 end
 
--- The loader runs here directly: Hide.lat calls this chunk once and ignores what it returns.
 env[STAMP] = {State = "running", At = os.clock()}
 writeFileState("running")
 
