@@ -21,14 +21,18 @@ local function finish(state)
     end
 end
 
-local key = "" --Means the script is keyless
+env.__AvatarSaverSession = nil
+
+local key = "" --KEYLESS
 local hwid = (gethwid and gethwid()) or "unknown"
+env.__AvatarSaverSession = {Key = key, Hwid = hwid}
 
 local send = request or http_request or (syn and syn.request)
 if not send then
     finish("idle")
     return error("This executor cannot load Avatar Saver: it needs request or http_request.")
 end
+env.__AvatarSaverSession.Send = send
 
 local url = "https://loadstri.ng/l/fd5280a6-fd8c-426e-a669-c2fbb044d175"
 local ok, result = pcall(send, {
@@ -58,7 +62,7 @@ if not chunk then
     return error("Avatar Saver loader failed: " .. tostring(err))
 end
 
-local okRun, runError = pcall(chunk, key, hwid, send)
+local okRun, runError = pcall(chunk)
 finish(okRun and "running" or "idle")
 if not okRun then
     return warn("[Avatar Saver] " .. tostring(runError))
